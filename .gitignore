@@ -1,0 +1,52 @@
+
+# ==========================
+# LaTeX temporary files
+# ==========================
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.dvi
+*.bbl
+*.blg
+*.nav
+*.snm
+*.xdv
+
+# ==========================
+# Compiled PDF
+# ==========================
+/main.pdf
+
+# ==========================
+# VS Code settings
+# ==========================
+.vscode/
+
+# ==========================
+# Credentials
+# ==========================
+.env
+.env.*
+*.pem
+
+# ==========================
+# Temporary files
+# ==========================
+*.tmp
+*.bak
+*.swp
+*~
+
+# ==========================
+# OS files
+# ==========================
+.DS_Store
+Thumbs.db
+desktop.ini

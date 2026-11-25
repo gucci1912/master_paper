@@ -1,9 +1,61 @@
-\documentclass[dvipdfmx]{jlreq}
 
-\title{修論}
-\date{\today}
+\RequirePackage{plautopatch}
+\documentclass[platex,dvipdfmx,report,a4paper,12pt]{jlreq}
+
+% ==========================
+% パッケージ
+% ==========================
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{here}
+\usepackage{url}
+\usepackage[dvipdfmx,hidelinks]{hyperref}
+\usepackage{pxjahyper}
+
+% ==========================
+% 論文情報
+% ==========================
+\title{機能化DNA三次元結晶の実現に向けた\\
+安定化とin silico修飾設計}
+
+\author{谷口　公基}
+\date{2026年1月}
 
 \begin{document}
+
+% 表紙
 \maketitle
+
+% 要旨
+\input{chapters/00_abstract}
+\clearpage
+
+% 目次
+\tableofcontents
+\clearpage
+
+% 図目次・表目次
+\listoffigures
+\listoftables
+\clearpage
+
+% 本文
+\input{chapters/01_introduction}
+\input{chapters/02_background}
+\input{chapters/03_modeling}
+\input{chapters/04_simulation}
+\input{chapters/05_experiment}
+\input{chapters/06_discussion}
+\input{chapters/07_conclusion}
+
+% 参考文献
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+% 謝辞
+\input{chapters/08_acknowledgements}
 
 \end{document}

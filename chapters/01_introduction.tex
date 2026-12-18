@@ -1,22 +1,199 @@
-
 \chapter{序論}
 \label{chap:introduction}
 
 \section{研究背景}
 
-DNAは塩基配列の相補性を利用することで，
-ナノスケールの構造を自己集合的に形成できる．
+昨今，計算機を活用した生体分子デザインの研究が，2024年のノーベル化学賞に選ばれたAlphaFoldをはじめ脚光を浴びている．生体分子デザインとは，タンパク質や核酸などの生体分子を材料として，機能を持った様々な生体分子やナノ構造体を人工的に設計する分野のことである．生体分子デザインの中でも特にDNAを材料として利用しナノ構造体を人工的に設計・作製する技術を研究しているのが構造DNAナノテクノロジーという分野である．この分野は，1980年代初頭にNadrian Seemanによって基礎が築かれ\cite{seeman1982,seeman2007}，現在までにDNAタイル\cite{winfree1998}，DNAオリガミ\cite{rothemund2006}，DNAブリック\cite{yin2008}など，様々なDNAナノ構造設計技術が開発されてきた．特に，DNA構造体の中でもモチーフと呼ばれるDNA分子単位構造を規則正しく並べて作るDNA結晶は，例えば3次元DNA結晶をタンパク質構造解析のためのスキャフォルドとして利用する応用などが期待されている．
 
-\section{DNAナノテクノロジー}
+本章ではこれらの技術の背景となる核酸分子の構成と特性，DNAナノテクノロジー及びDNA結晶作成技術の先行研究，構造DNAナノテクノロジー分野の計算機科学，そしてDNA結晶の課題点と本研究で注目した核酸モチーフについて説明する．
 
-\section{DNA三次元結晶}
+\subsection{材料としてのDNA}
 
-\subsection{DNA三次元結晶の構造}
+本節ではデオキシリボ核酸（DNA: Deoxyribonucleic Acid）に関して，本研究の基礎となる特徴と性質を述べる．DNAは多くの生命体に存在し，遺伝情報を伝達する化学物質である．DNAの構造は1953年にワトソンとクリックによって特定された\cite{watson1953}．DNAの繰り返し単位であるヌクレオチドは糖，塩基，リン酸で構成されており，糖とリン酸をまとめて「主鎖」や「バックボーン」と表現することがある．塩基にはA，T，G，Cの4種類があり，A--TまたはG--Cの塩基対間で特異的に水素結合を形成する．この関係を塩基の相補性と呼び，相補な二本のDNA鎖が二本鎖を形成することを「ハイブリダイズする」や「ハイブリダイゼーション」と呼ぶこともある．二本鎖を形成したDNAは図\ref{fig:dna-structure}のように直径\SI{2}{nm}，螺旋の一回転の長さ（ピッチ）が\SI{3.4}{nm}の右巻きの二重螺旋構造を取る．DNAの長さは，一本鎖の場合はヌクレオチドの数（nt: nucleotide）で表され，二本鎖の場合は含まれる塩基対の数（bp: base pair）で表される．塩基間の距離は平均しておよそ\SI{3.4}{\angstrom} $=$ \SI{0.34}{nm}となり，螺旋一回転の長さは10.5 bp分の長さに相当する．また，DNAの作る二重螺旋には，幅の異なる2つの溝ができており，広い方の溝を主溝（Major groove），狭い方を副溝（Minor groove）と呼ぶ．これらの特性を応用して，DNA分子をプログラム可能な材料として扱い，ナノ構造を作成する技術が構造DNAナノテクノロジーである．また，DNAを表現する図として図\ref{fig:dna-schematic}のような模式図をよく描く．矢印の先がDNA鎖の$3'$末端を表している．
 
-\subsection{DNA三次元結晶の機能化}
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/dna_structure.png}
+    \caption{DNAの構造\cite{pray2008}}
+    \label{fig:dna-structure}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/dna_composition.jpg}
+    \caption{DNAの組成と塩基対\cite{pray2008}}
+    \label{fig:dna-composition}
+  \end{minipage}
+\end{figure}
 
-\subsection{DNA三次元結晶の安定性に関する課題}
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.64\textwidth]{figures/introduction/dna_grooves.png}
+  \caption{主溝・副溝\cite{libretexts-base-pairing}}
+  \label{fig:dna-grooves}
+\end{figure}
 
-\section{研究目的}
+図\ref{fig:dna-structure}は文献\cite{pray2008}のFigure 3から引用した．螺旋の直径は\SI{2}{nm}で，螺旋のピッチが\SI{3.4}{nm}である．図\ref{fig:dna-composition}のようにDNAの螺旋を形作る主鎖はリン酸と五炭糖が交互に結合しており，リン酸が結合している糖の5位の炭素原子側を$5'$末端，3位の炭素原子側を$3'$末端と呼ぶ．図\ref{fig:dna-grooves}の幅の広い溝が主溝で，その隣の幅の狭い溝が副溝である．
 
-\section{本論文の構成}
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/introduction/dna_schematic.jpg}
+  \caption{DNAの模式図}
+  \label{fig:dna-schematic}
+\end{figure}
+
+\subsection{クロスオーバー分岐}
+
+DNA二重螺旋自体は一次元的な紐状の分子である．これを二次元や三次元の構造に拡張する手段として，分岐構造（Junction）と粘着末端（Sticky end）を利用することが構造DNAナノテクノロジーでは一般的である．分岐構造とは，図\ref{fig:junctions}のように分岐点から3方向以上に二重螺旋が伸びる構造のことである．また，粘着末端とは，図\ref{fig:sticky-end}のように二重螺旋の末端に伸びた一本鎖DNA領域のことであり，モチーフ間の相補な配列を持った粘着末端同士がハイブリダイズすることで，モチーフ同士を繋げることができる．
+
+現在この分野で利用されている分岐構造にはいくつか種類がある．その一つ，クロスオーバー分岐（Cross-over junction）は，DNAナノ構造やDNA結晶の作製に最もよく使われる分岐構造である．この分岐構造は1982年にNadrian Seemanによって提唱されたもので\cite{seeman1982}，適切な塩基配列設計を行い，図\ref{fig:holliday-junction}のようなホリデイ分岐（Holliday junction）\cite{holliday1964}と呼ばれる四叉分岐構造から，塩基配列の対称性をなくすことで，分岐構造を固定化したものである．この分岐構造を利用して，1991年にSeemanらが報告したDNA 3次元構造体である，立方体構造を取るDNAナノ構造体が報告された\cite{chen1991}．その後，図\ref{fig:dx-crystal}に示すように，モチーフ内に2箇所のクロスオーバー分岐を導入し，分岐構造の柔軟性を制限する事で剛性を高めたダブルクロスオーバーモチーフ（Double crossover, DX）が同研究室で開発され\cite{fu1993}，1998年にはSeemanとErik Winfreeらの共同研究によって，DNAタイルと呼ばれるものの一つであるDX分子で構成されたDNA 2次元結晶の作製が報告された\cite{winfree1998}．一つのDNAナノ構造の中に複数のクロスオーバー分岐を配置する手法は，2006年に開発されたDNAオリガミ\cite{rothemund2006}という新たな設計論にも応用されている．
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/junctions.jpg}
+    \caption{様々な分岐構造}
+    \label{fig:junctions}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/sticky_end.jpg}
+    \caption{粘着末端}
+    \label{fig:sticky-end}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/holliday_junction.jpg}
+    \caption{ホリデイ分岐}
+    \label{fig:holliday-junction}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/crossover_junction.jpg}
+    \caption{クロスオーバー分岐}
+    \label{fig:crossover-junction}
+  \end{minipage}
+\end{figure}
+
+\subsection{DNAタイル}
+
+DNAタイルは数本の一本鎖DNAを組み合わせて分岐構造をつくり，その末端に粘着末端をつけたものである\cite[135頁]{molecular-robotics-2019}．具体例として図\ref{fig:dx-crystal}のDX分子を例に取ると，このDX分子は4本の一本鎖DNAからなるDNAタイルで，二つのクロスオーバー分岐により構造が作られ，その末端に粘着末端を4つ持つモチーフである．そして，このモチーフが図\ref{fig:dx-crystal}のように自己集合することで2次元結晶が形成される．
+
+複数種類のDNAタイルを用意し，粘着末端の結合関係を調整することで，図\ref{fig:algorithmic-assembly}のようなアルゴリズミック・セルフアセンブリと呼ばれる設計もできる\cite{fujibayashi2008}．
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/dx_molecule.png}\\[2mm]
+    \includegraphics[width=0.8\linewidth]{figures/introduction/dx_crystal.jpg}
+  \end{minipage}
+  \caption{DX分子と2次元結晶\cite{winfree1998}．上段の模式図は文献\cite{murata2010}より引用．下段のスケールバーは上下ともに\SI{300}{nm}．}
+  \label{fig:dx-crystal}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}{0.72\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/algorithmic_design.jpg}\\[2mm]
+    \includegraphics[width=0.55\linewidth]{figures/introduction/algorithmic_crystal.jpg}
+  \end{minipage}
+  \caption{アルゴリズミック・セルフアセンブリ\cite{fujibayashi2008}．下段のスケールバーは上図a，c共に\SI{100}{nm}．}
+  \label{fig:algorithmic-assembly}
+\end{figure}
+
+\subsection{既存の3次元DNA結晶}
+
+前節ではDNAタイルとその応用としての2次元DNA結晶について述べたが，モチーフによる3次元DNA結晶の設計例も報告されている．本節ではモチーフによる3次元DNA結晶の報告事例について，偶然発見された3次元DNA結晶と，初めて0からモチーフ設計を行い結晶化に成功した例について紹介する．
+
+一つ目は，2004年に報告された偶然発見された3次元DNA結晶である\cite{paukstelis2004}．この結晶は塩基配列が\texttt{5'-GGACACGATGGGAG-3'}の長さ13塩基の一本鎖DNA鎖が4本集まってモチーフを作り，そのモチーフが自己集合することで作られる．このモチーフには図\ref{fig:paukstelis-motif}のようにWatson--Crick塩基対を形成する逆平行二重螺旋領域と，プリン塩基同士（AAとGG）の相互作用でWatson--Crick塩基対とは異なる対を形成する領域とに分かれる．そして偶然見つかったこのモチーフを設計に利用し，結晶作製に成功したものが図\ref{fig:paukstelis-crystal}である．Watson--Crick塩基対以外の塩基対を利用した設計によって，3次元DNA結晶の形成に成功したこの研究は，構造DNAナノテクノロジーの可能性を大きく広げた．
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/paukstelis_motif.jpg}
+    \caption{モチーフの模式図\cite{paukstelis2004}}
+    \label{fig:paukstelis-motif}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/paukstelis_crystal.jpg}
+    \caption{設計の模式図と形成された結晶\cite{paukstelis2004}}
+    \label{fig:paukstelis-crystal}
+  \end{minipage}
+\end{figure}
+
+もう一つは，2009年に報告された3次元DNA結晶である\cite{zheng2009}．この結晶の設計に用いられたモチーフは，図\ref{fig:tensegrity-triangle}に示すテンセグリティ三角形と呼ばれる三方向に点対称なモチーフで，3本の二重螺旋が互い違いに組まれた形状を取るモチーフである．このモチーフは三角形の頂点の先に二又に分かれたフォーク構造を持っており，全部で6つの粘着末端を持っている．そして，このモチーフが自己集合すると，図\ref{fig:tensegrity-lattice}のように隣のモチーフと高さを変えながら段差的に集まる構造を取る．この研究では\SI{250}{\micro m}スケールの結晶の形成に成功している．
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=0.78\linewidth]{figures/introduction/tensegrity_triangle.jpg}
+    \caption{テンセグリティ三角形の模式図と3次元DNA結晶\cite{zheng2009}}
+    \label{fig:tensegrity-triangle}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/tensegrity_lattice.jpg}
+    \caption{結晶構造の模式図\cite{zheng2009}}
+    \label{fig:tensegrity-lattice}
+  \end{minipage}
+\end{figure}
+
+\subsection{計算機を用いた支援設計}
+
+DNA結晶やDNAナノ構造体の設計には，大きく分けて二つの段階がある．一つ目は最終的にどのような形状にDNAを集合させるのかを決める形状設計の段階で，二つ目はその形状を作るのに相応しいDNA配列を決める配列設計の段階である．これらの設計を手作業で行うのは構造が複雑になるにつれ困難さが増していく．そこで構造DNAナノテクノロジー分野を支える存在として，計算機による設計支援ツールが重要な役割を担っている．形状設計の設計支援ツールとしては「cadnano\cite{cadnano,douglas2009}」や「magicDNA\cite{huang2021,magicdna}」などがある．配列設計は求める構造によって適切な配列条件が変化する為，決まった設計支援ツールはないが，DNAの配列情報からどの配列同士がハイブリダイゼーションするかという二次構造を予測するソフトウェアを応用することで，効率的に配列設計ができるようになる．二次構造予測ソフトウェアには「NUPACK\cite{nupack}」や「DINAmelt\cite{markham2005}」などがある．これに加えて，実際に実験を行う前にコンピュータ上で模擬実験を行い，予め現在の設計が本当に望み通りの構造体を作るかを検証するのがコンピュータシミュレーションである．例としては有限要素法によるシミュレーションを行う「CanDo\cite{cando}」や粗視化分子動力学シミュレーションを行う「oxDNA\cite{oxdna-docs,poppleton2023,rovigatti2015}」などがある．本研究では分子のnmスケールの動的な変化を確認するために，oxDNAをシミュレーションツールとして採用している．oxDNAのシミュレーション結果の出力には時刻変化する各粒子の座標などがあり，「VMD\cite{humphrey1996,vmd}」や「oxView\cite{bohlin2022,oxview,poppleton2020}」といった可視化ツールを利用することでその時系列変化を確認することができる．さらに，「oxDNA Analysis Tools\cite{oxdna-analysis,poppleton2020}」というoxDNAシミュレーションの結果を分析するためのツールも整っている．
+
+\begin{figure}[tbp]
+  \centering
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/cadnano.png}
+    \caption{cadnano\cite{cadnano}}
+    \label{fig:cadnano}
+  \end{minipage}
+  \hfill
+  \begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/introduction/nupack.png}
+    \caption{NUPACK\cite{nupack}}
+    \label{fig:nupack}
+  \end{minipage}
+\end{figure}
+
+\section{DNA結晶の現在の課題と研究目的・目標}
+
+DNA結晶は1980年初頭から主に研究が始まって現在に至るまで着実に発展してきた．しかし，DNA結晶は二つの大きな課題に直面している．
+
+一つ目は，構造の多様性が少ないことである．現在，最も利用されているDNA結晶の設計手法は，クロスオーバー分岐を利用したモチーフによるものである．これらのモチーフは，DNAの螺旋の向きが揃っているため，形状設計を行いやすく，設計支援ツールも豊富というメリットがある\cite{douglas2009,huang2021}．一方で，螺旋の向きが揃っているが故に，形成される結晶構造はどれも類似した構造となり，構造多様性が制限されている．また，クロスオーバー分岐とは異なる分岐構造，例えばT字型分岐構造を利用したもの\cite{hamada2009}や，非Watson--Crick塩基対を利用したもの\cite{dong2014}などを扱う設計論が，十分に発達していないことが，DNA結晶が本来有している構造の多様性を活かせていない要因の一つである．
+
+二つ目の課題は，3次元結晶モチーフの形状デザインの難しさである．DNAは二重螺旋の構造であるため，螺旋の位相に関する制約が強い．例えばDX分子の場合，隣り合うDNA二重螺旋を繋げるクロスオーバー分岐の配置は，少なくとも10.5 bp，つまり1回転分だけ分岐間の距離を確保する必要がある．このような条件を満たしつつ，矛盾なく立体的に繰り返し繋がるモチーフを設計することは難しい．その上，モチーフ設計後の実験で，想定通りに結晶化しないことや，予期しない構造体の形成などの問題にも直面する為，今日まで合理的設計によるDNA 3次元結晶の報告事例は指で数えられる程である．
+
+そこで本研究では，クロスオーバー分岐とは異なるT字型分岐構造を利用したTモチーフで構成される3次元DNA結晶を，合理的に設計できるようにすることで，将来的にDNA結晶の応用範囲を拡大することを研究目的とした．
+
+このTモチーフ3次元DNA結晶の設計論は，次の手順からなる．
+
+\begin{enumerate}
+  \item 繰り返し単位の設計：3次元結晶の繰り返し構造を決定する．
+  \item Tモチーフ形状設計：上記結晶構造をどのようなTモチーフで構成することで，結晶を実現するかを決定する．
+  \item Tモチーフ配列設計：設計したモチーフ形状に適したDNA塩基配列を決定する．
+  \item 実験による設計の検証：実際に実験を行い，設計の評価を行う．
+\end{enumerate}
+
+そして，これらのうち本研究では，Tモチーフ形状設計の方法論を提案することを研究目標とした．目標達成の第一歩として，Tモチーフ3次元結晶の試作を行い，結晶の作製に成功した．そして，ここから得られた知見を基に考案した，粗視化シミュレーションを活用した3次元結晶モチーフの設計支援手法を提案する．
+
+本論文の構成は以下の通りである．第1章ではDNA 3次元結晶の研究背景と本研究の研究目的について述べた．第2章ではTモチーフ3次元結晶の試作実験とTモチーフ結晶に対する粗視化シミュレーションの有用性について述べ，第3章では支援設計の際に必要となる，構造モデルの作成手法について述べる．そして，第4章では粗視化シミュレーションを用いたモチーフ設計支援手法について，第5章では結論と今後の展望について述べる．

@@ -50,3 +50,10 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 参考論文
+/papers/
+
+# ローカルツール
+/.tools/
+/tools/
